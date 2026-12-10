@@ -673,7 +673,6 @@ header{border-bottom:1px solid #303438;padding-bottom:10px;margin-bottom:17px}
       <button type="button" class="music-playlist-trigger" id="musicPlaylistTrigger" aria-haspopup="listbox" aria-expanded="false"><span class="music-action-icon">♫</span><span class="music-playlist-current" id="musicPlaylistCurrent">Pilih playlist</span><i class="music-playlist-chevron">⌄</i></button>
       <div class="music-playlist-menu" id="musicPlaylistMenu" role="listbox" aria-label="Pilih playlist"></div>
      </div><button type="button" class="music-glass-add" id="musicAddToPlaylist" disabled>＋ Tambah lagu</button></div>
-    <div class="music-playlist-controls"><button type="button" class="primary-play" id="musicPlaylistPlay" disabled>▶ Putar playlist</button></div>
     <div id="musicPlaylistTracks" class="music-playlist-tracks"><div class="music-playlist-empty">Buat playlist lalu tambahkan lagu dari hasil pencarian.</div></div>
    </div>
    <div class="music-create-overlay" id="musicCreateOverlay" hidden>
@@ -1693,7 +1692,6 @@ button:focus-visible,.custom-select-trigger:focus-visible{outline:2px solid #9ce
    $('musicAddToPlaylist').disabled=!state.activePlaylist;
    const playlist=active;
    const hasTracks=!!(playlist&&playlist.tracks.length);
-   $('musicPlaylistPlay').disabled=!hasTracks;
    if(!hasTracks){box.innerHTML='<div class="music-playlist-empty">Playlist kosong. Cari lagu lalu tekan Tambah lagu.</div>';return}
    const playing=state.playlistMode&&state.playerReady&&state.player&&state.player.getPlayerState()===YT.PlayerState.PLAYING;
    box.innerHTML=playlist.tracks.map((t,i)=>{const current=state.playlistMode&&state.activePlaylist===playlist.id&&state.playlistIndex===i;const icon=current&&playing?'Ⅱ':'▶';const label=current&&playing?'Jeda lagu':current?'Lanjutkan lagu':'Putar lagu';return `<div class="music-playlist-track"><img src="${escapeHTML(t.art||'')}" alt="" onerror="this.style.display='none'"><span><b>${escapeHTML(t.title)}</b><small>${escapeHTML(t.artist||'YouTube Music')}</small></span><button type="button" data-playlist-play="${i}" aria-label="${label}" title="${label}">${icon}</button><button type="button" data-playlist-remove="${i}" aria-label="Hapus">×</button></div>`}).join('');
