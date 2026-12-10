@@ -525,14 +525,17 @@ header{border-bottom:1px solid #303438;padding-bottom:10px;margin-bottom:17px}
 .music-playlist-tools{margin:4px 0 18px;padding:13px;border:1px solid rgba(104,174,255,.2);border-radius:15px;background:linear-gradient(145deg,rgba(104,174,255,.075),rgba(255,255,255,.018))}
 .music-playlist-top,.music-playlist-select-row{display:flex;align-items:center;justify-content:space-between;gap:9px}
 .music-playlist-top>div{display:grid;gap:3px}.music-playlist-top b{font-size:11px;color:var(--text)}.music-playlist-top small{font-size:9px;color:var(--muted)}
-.music-playlist-top button,.music-playlist-select-row button{border:1px solid rgba(104,174,255,.3);border-radius:9px;padding:8px 10px;background:rgba(104,174,255,.12);color:#c4e2ff;font-size:9px;font-weight:800;cursor:pointer}
-.music-playlist-select-row{margin-top:10px}.music-playlist-select-row select{min-width:0;flex:1;padding:9px;border:1px solid rgba(220,239,250,.16);border-radius:9px;background:#172433;color:var(--text);font:inherit;font-size:10px}
-.music-playlist-select-row button:disabled{opacity:.4;cursor:not-allowed}
+.music-playlist-select-row{margin-top:10px;display:flex;align-items:center;gap:8px}
+.music-glass-action,.music-glass-add,.music-playlist-trigger{min-height:42px;display:flex;align-items:center;gap:8px;padding:7px 10px;border:1px solid rgba(178,216,255,.2);border-radius:13px;color:#e5f2ff;background:linear-gradient(145deg,rgba(27,49,72,.82),rgba(12,26,42,.88));box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 5px 14px rgba(0,0,0,.12);font:inherit;font-size:10px;font-weight:800;cursor:pointer;transition:background .16s,border-color .16s,transform .16s}
+.music-glass-action:hover,.music-glass-add:hover:not(:disabled),.music-playlist-trigger:hover,.music-playlist-picker.open .music-playlist-trigger{border-color:rgba(104,174,255,.55);background:linear-gradient(145deg,rgba(37,75,112,.9),rgba(13,34,56,.95));transform:translateY(-1px)}
+.music-action-icon{width:25px;height:25px;flex:0 0 25px;display:grid;place-items:center;border-radius:8px;background:rgba(104,174,255,.15);color:#b8dcff;font-size:14px}.music-glass-action i,.music-playlist-chevron{margin-left:2px;color:#90b8df;font-style:normal;font-size:14px;transition:transform .16s}.music-playlist-picker{position:relative;flex:1;min-width:0;z-index:15}.music-playlist-trigger{width:100%;text-align:left}.music-playlist-current{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.music-playlist-picker.open .music-playlist-chevron{transform:rotate(180deg)}
+.music-playlist-menu{display:none;position:absolute;left:0;right:0;top:calc(100% + 7px);max-height:230px;overflow:auto;padding:6px;border:1px solid rgba(190,220,248,.2);border-radius:15px;background:rgba(8,19,33,.97);box-shadow:0 18px 42px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.09);backdrop-filter:blur(26px) saturate(160%);-webkit-backdrop-filter:blur(26px) saturate(160%);z-index:120}.music-playlist-picker.open .music-playlist-menu{display:grid;gap:3px;animation:glassPop .14s ease-out}.music-playlist-option{display:flex;align-items:center;gap:9px;width:100%;padding:10px;border:0;border-radius:10px;background:transparent;color:#dcecff;text-align:left;font-size:10px;font-weight:750;cursor:pointer}.music-playlist-option:hover,.music-playlist-option.selected{background:linear-gradient(110deg,rgba(93,164,235,.2),rgba(96,151,194,.1))}.music-playlist-option .music-option-check{margin-left:auto;color:#9ed0ff;opacity:0}.music-playlist-option.selected .music-option-check{opacity:1}.music-glass-add{flex:0 0 auto;justify-content:center}.music-glass-add:disabled{opacity:.38;cursor:not-allowed;transform:none}
+.music-create-overlay{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:20px;background:rgba(2,8,15,.68);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}.music-create-overlay[hidden]{display:none!important}.music-create-dialog{width:min(100%,360px);padding:21px;border:1px solid rgba(190,220,248,.23);border-radius:21px;background:linear-gradient(145deg,rgba(25,45,66,.98),rgba(8,19,32,.99));box-shadow:0 25px 75px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.1);animation:glassPop .16s ease-out}.music-create-kicker{color:#80baff;font-size:8px;font-weight:900;letter-spacing:1.8px}.music-create-dialog h3{margin:8px 0 5px;color:#f0f7ff;font-size:19px}.music-create-dialog p{margin:0 0 15px;color:#9bb0c4;font-size:11px}.music-create-dialog input{width:100%;padding:12px 13px;border:1px solid rgba(190,220,248,.2);border-radius:12px;outline:none;background:rgba(3,12,22,.65);color:#eef7ff;font:inherit;font-size:12px}.music-create-dialog input:focus{border-color:rgba(104,174,255,.7);box-shadow:0 0 0 3px rgba(104,174,255,.12)}.music-create-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}.music-create-actions button{padding:10px 13px;border-radius:11px;font-size:10px;font-weight:850;cursor:pointer}.music-create-cancel{border:1px solid rgba(190,220,248,.16);background:rgba(255,255,255,.05);color:#c3d4e4}.music-create-confirm{border:1px solid rgba(104,174,255,.35);background:linear-gradient(135deg,#347fc8,#20578f);color:white;box-shadow:0 5px 15px rgba(25,99,166,.25)}
 .music-playlist-tracks{display:grid;gap:6px;margin-top:10px}.music-playlist-empty{padding:12px;border:1px dashed rgba(220,239,250,.12);border-radius:10px;color:#8fa2b3;font-size:9px;line-height:1.5}
 .music-playlist-track{display:grid;grid-template-columns:30px minmax(0,1fr) auto auto;align-items:center;gap:8px;padding:7px;border:1px solid rgba(220,239,250,.09);border-radius:10px;background:rgba(255,255,255,.025)}
 .music-playlist-track img{width:30px;height:30px;object-fit:cover;border-radius:6px}.music-playlist-track b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:9px}.music-playlist-track small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#8fa2b3;font-size:8px;margin-top:3px}
 .music-playlist-track button{border:0;background:transparent;color:#a9c9e8;font-size:12px;cursor:pointer;padding:4px}
-@media(max-width:560px){.music-playlist-tools{padding:10px}.music-playlist-select-row button{padding:8px}.music-playlist-track{grid-template-columns:27px minmax(0,1fr) auto auto}}
+@media(max-width:560px){.music-playlist-tools{padding:10px}.music-glass-action,.music-glass-add,.music-playlist-trigger{min-height:40px;padding:6px 8px;font-size:9px}.music-glass-add{white-space:nowrap}.music-playlist-track{grid-template-columns:27px minmax(0,1fr) auto auto}}
 </style>
 
 </head>
@@ -665,9 +668,19 @@ header{border-bottom:1px solid #303438;padding-bottom:10px;margin-bottom:17px}
    <div class="music-suggestions" id="musicSuggestions"><span>COBA CARI</span><button type="button" data-query="lofi study music">Lofi</button><button type="button" data-query="chess concentration music">Focus</button><button type="button" data-query="jazz instrumental">Jazz</button><button type="button" data-query="indonesian pop">Pop Indonesia</button></div>
 
    <div class="music-playlist-tools">
-    <div class="music-playlist-top"><div><b>Playlist kamu</b><small id="musicPlaylistCount">0 playlist tersimpan</small></div><button type="button" id="musicCreatePlaylist">＋ Buat playlist</button></div>
-    <div class="music-playlist-select-row"><select id="musicPlaylistSelect" aria-label="Pilih playlist"><option value="">Pilih playlist…</option></select><button type="button" id="musicAddToPlaylist" disabled>Tambah lagu</button></div>
+    <div class="music-playlist-top"><div><b>Playlist kamu</b><small id="musicPlaylistCount">0 playlist tersimpan</small></div><button type="button" class="music-glass-action" id="musicCreatePlaylist"><span class="music-action-icon">＋</span><span>Buat playlist</span><i>⌄</i></button></div>
+    <div class="music-playlist-select-row"><div class="music-playlist-picker" id="musicPlaylistPicker">
+      <button type="button" class="music-playlist-trigger" id="musicPlaylistTrigger" aria-haspopup="listbox" aria-expanded="false"><span class="music-action-icon">♫</span><span class="music-playlist-current" id="musicPlaylistCurrent">Pilih playlist</span><i class="music-playlist-chevron">⌄</i></button>
+      <div class="music-playlist-menu" id="musicPlaylistMenu" role="listbox" aria-label="Pilih playlist"></div>
+     </div><button type="button" class="music-glass-add" id="musicAddToPlaylist" disabled>＋ Tambah lagu</button></div>
     <div id="musicPlaylistTracks" class="music-playlist-tracks"><div class="music-playlist-empty">Buat playlist lalu tambahkan lagu dari hasil pencarian.</div></div>
+   </div>
+   <div class="music-create-overlay" id="musicCreateOverlay" hidden>
+    <form class="music-create-dialog" id="musicCreateForm" role="dialog" aria-modal="true" aria-labelledby="musicCreateTitle">
+     <div class="music-create-kicker">CHESSLAB MUSIC</div><h3 id="musicCreateTitle">Buat playlist</h3><p>Beri nama untuk koleksi musik barumu.</p>
+     <input id="musicPlaylistName" maxlength="50" autocomplete="off" placeholder="Contoh: Fokus bermain catur" aria-label="Nama playlist">
+     <div class="music-create-actions"><button type="button" class="music-create-cancel" id="musicCreateCancel">Batal</button><button type="submit" class="music-create-confirm">Buat playlist <span>↗</span></button></div>
+    </form>
    </div>
    <div class="music-results-head"><strong id="musicResultsTitle">Pilihan musik</strong><span id="musicResultsMeta">Sumber: YouTube Music</span></div>
    <div class="music-results" id="musicResults" aria-live="polite"><div class="music-empty"><span>♫</span><b>Musik menemani permainanmu</b><small>Cari judul lagu atau nama artis untuk mulai.</small></div></div>
@@ -1674,21 +1687,25 @@ button:focus-visible,.custom-select-trigger:focus-visible{outline:2px solid #9ce
   function loadPlaylists(){try{const raw=JSON.parse(localStorage.getItem(playlistKey)||'[]');state.playlists=Array.isArray(raw)?raw:[]}catch{state.playlists=[]}}
   function savePlaylists(){localStorage.setItem(playlistKey,JSON.stringify(state.playlists));renderPlaylists()}
   function renderPlaylists(){
-   const select=$('musicPlaylistSelect'),box=$('musicPlaylistTracks');
-   if(!select||!box)return;
+   const box=$('musicPlaylistTracks'),menu=$('musicPlaylistMenu');
+   if(!menu||!box)return;
    const current=state.activePlaylist;
-   select.innerHTML='<option value="">Pilih playlist…</option>'+state.playlists.map(p=>`<option value="${escapeHTML(p.id)}">${escapeHTML(p.name)}</option>`).join('');
-   if(state.playlists.some(p=>p.id===current))select.value=current;else state.activePlaylist='';
+   if(!state.playlists.some(p=>p.id===current))state.activePlaylist='';
+   const active=state.playlists.find(p=>p.id===state.activePlaylist);
+   $('musicPlaylistCurrent').textContent=active?active.name:'Pilih playlist';
+   menu.innerHTML=state.playlists.length?state.playlists.map(p=>`<button type="button" class="music-playlist-option ${p.id===state.activePlaylist?'selected':''}" role="option" aria-selected="${p.id===state.activePlaylist}" data-select-playlist="${escapeHTML(p.id)}"><span class="music-action-icon">♫</span><span>${escapeHTML(p.name)}</span><b class="music-option-check">✓</b></button>`).join(''):'<div class="music-playlist-empty">Belum ada playlist. Buat playlist baru untuk mulai.</div>';
    $('musicPlaylistCount').textContent=`${state.playlists.length} playlist tersimpan`;
    $('musicAddToPlaylist').disabled=!state.activePlaylist;
-   const playlist=state.playlists.find(p=>p.id===state.activePlaylist);
+   const playlist=active;
    if(!playlist||!playlist.tracks.length){box.innerHTML='<div class="music-playlist-empty">Playlist kosong. Cari lagu lalu tekan Tambah lagu.</div>';return}
    box.innerHTML=playlist.tracks.map((t,i)=>`<div class="music-playlist-track"><img src="${escapeHTML(t.art||'')}" alt="" onerror="this.style.display='none'"><span><b>${escapeHTML(t.title)}</b><small>${escapeHTML(t.artist||'YouTube Music')}</small></span><button type="button" data-playlist-play="${i}" aria-label="Putar">▶</button><button type="button" data-playlist-remove="${i}" aria-label="Hapus">×</button></div>`).join('');
   }
-  function createPlaylist(){
-   const name=prompt('Nama playlist baru:');if(!name||!name.trim())return;
+  function openCreatePlaylist(){const overlay=$('musicCreateOverlay');overlay.hidden=false;setTimeout(()=>$('musicPlaylistName').focus(),40)}
+  function closeCreatePlaylist(){ $('musicCreateOverlay').hidden=true;$('musicPlaylistName').value=''; }
+  function createPlaylist(name){
+   if(!name||!name.trim())return;
    const p={id:'pl_'+Date.now().toString(36),name:name.trim().slice(0,50),tracks:[]};
-   state.playlists.push(p);state.activePlaylist=p.id;savePlaylists();
+   state.playlists.push(p);state.activePlaylist=p.id;savePlaylists();closeCreatePlaylist();
   }
   function addCurrentTrack(){
    const item=state.items[Number(results.dataset.selectedIndex)];
@@ -1788,8 +1805,13 @@ button:focus-visible,.custom-select-trigger:focus-visible{outline:2px solid #9ce
   form.addEventListener('submit',e=>{e.preventDefault();search(input.value)});
   $('musicSuggestions').addEventListener('click',e=>{const b=e.target.closest('[data-query]');if(b)search(b.dataset.query)});
   results.addEventListener('click',e=>{const b=e.target.closest('[data-track-index]');if(b){const i=Number(b.dataset.trackIndex);results.dataset.selectedIndex=String(i);play(state.items[i]);$('musicAddToPlaylist').disabled=!state.activePlaylist}});
-  $('musicCreatePlaylist').addEventListener('click',createPlaylist);
-  $('musicPlaylistSelect').addEventListener('change',e=>{state.activePlaylist=e.target.value;renderPlaylists()});
+  $('musicCreatePlaylist').addEventListener('click',openCreatePlaylist);
+  $('musicCreateForm').addEventListener('submit',e=>{e.preventDefault();createPlaylist($('musicPlaylistName').value)});
+  $('musicCreateCancel').addEventListener('click',closeCreatePlaylist);
+  $('musicCreateOverlay').addEventListener('click',e=>{if(e.target.id==='musicCreateOverlay')closeCreatePlaylist()});
+  $('musicPlaylistTrigger').addEventListener('click',()=>{const picker=$('musicPlaylistPicker'),open=picker.classList.toggle('open');$('musicPlaylistTrigger').setAttribute('aria-expanded',String(open))});
+  $('musicPlaylistMenu').addEventListener('click',e=>{const option=e.target.closest('[data-select-playlist]');if(!option)return;state.activePlaylist=option.dataset.selectPlaylist;$('musicPlaylistPicker').classList.remove('open');$('musicPlaylistTrigger').setAttribute('aria-expanded','false');renderPlaylists()});
+  document.addEventListener('click',e=>{if(!e.target.closest('#musicPlaylistPicker')){$('musicPlaylistPicker').classList.remove('open');$('musicPlaylistTrigger').setAttribute('aria-expanded','false')}});
   $('musicAddToPlaylist').addEventListener('click',addCurrentTrack);
   $('musicPlaylistTracks').addEventListener('click',e=>{
    const playBtn=e.target.closest('[data-playlist-play]'),removeBtn=e.target.closest('[data-playlist-remove]');
