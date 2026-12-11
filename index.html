@@ -688,7 +688,7 @@ header{border-bottom:1px solid #303438;padding-bottom:10px;margin-bottom:17px}
   </section>
   <aside class="music-side">
    <section class="music-panel music-player-panel">
-    <div class="music-panel-head"><div><div class="eyebrow">NOW PLAYING</div><h2>Pemutar musik</h2></div><span class="music-live-dot" aria-label="Player"></span></div>
+    <div class="music-panel-head"><div><div class="eyebrow">NOW PLAYING</div><h2 id="musicPlayerHeading">Pemutar musik</h2></div><span class="music-live-dot" aria-label="Player"></span></div>
     <div class="music-player-frame" id="musicPlayerFrame"><div class="music-player-placeholder"><span>♫</span><b>Belum ada lagu diputar</b><small>Pilih lagu dari daftar pencarian.</small></div></div>
     <div class="music-current-track"><div class="music-current-art" id="musicCurrentArt">♫</div><div class="music-current-copy"><strong id="musicCurrentTitle">Belum memutar</strong><span id="musicCurrentArtist">YouTube Music</span></div></div>
     <a class="music-open-source" id="musicOpenSource" href="https://music.youtube.com" target="_blank" rel="noopener">Buka YouTube Music ↗</a>
@@ -1802,6 +1802,8 @@ button:focus-visible,.custom-select-trigger:focus-visible{outline:2px solid #9ce
    const id=String(item.videoId||'');
    if(!/^[A-Za-z0-9_-]{11}$/.test(id))return;
    state.playlistMode=!!fromPlaylist;state.playerReady=false;
+   const activePlaylist=fromPlaylist?state.playlists.find(p=>p.id===state.activePlaylist):null;
+   $('musicPlayerHeading').textContent=activePlaylist?activePlaylist.name:'Pemutar musik';
    $('musicCurrentTitle').textContent=item.title;
    $('musicCurrentArtist').textContent=item.artist||'YouTube Music';
    const art=$('musicCurrentArt');art.innerHTML=item.art?`<img src="${escapeHTML(item.art)}" alt="">`:'♫';
